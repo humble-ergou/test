@@ -1,0 +1,51 @@
+{
+  "travel_date": "2027-01-07",
+  "from": {
+    "name": "长春",
+    "query_code": "CCT",
+    "boarding_names": [
+      "长春",
+      "长春西"
+    ],
+    "boarding_codes": [
+      "CCT",
+      "CRT"
+    ]
+  },
+  "destinations": [
+    {
+      "name": "白沟",
+      "code": "FEP"
+    },
+    {
+      "name": "雄安",
+      "code": "IQP"
+    }
+  ],
+  "earliest_departure": "09:00",
+  "latest_departure": "23:59",
+  "seat_class": "二等座",
+  "seat_code": "O",
+  "seat_field_index": 30,
+  "poll_interval_seconds": 1.4,
+  "query_all_targets_each_cycle": false,
+  "prelaunch_seconds": 300,
+  "wait_until_sale": true,
+  "login_timeout_seconds": 600,
+  "open_booking_page": true,
+  "auto_select_passengers": true,
+  "auto_submit_order": true,
+  "keep_browser_open": true,
+  "passengers": [
+    "王延硕"
+  ],
+  "browser_channel": "msedge",
+  "profile_dir": ".edge-profile",
+  "sale_times": {
+    "长春": "12:00",
+    "长春西": "12:00"
+  },
+  "log_dir": "logs",
+  "alert_dir": "alerts",
+  "max_backoff_seconds": 30
+}

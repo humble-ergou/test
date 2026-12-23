@@ -1,0 +1,22 @@
+# Local runtime
+.venv/
+.edge-profile/
+.tmp/
+logs/
+alerts/
+gui/preview/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local-only notes
+README-LOCAL.md
+
+# Windows shortcut
+*.lnk

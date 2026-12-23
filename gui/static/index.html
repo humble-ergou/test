@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#175cd3">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="12306 抢票台">
+  <title>12306 抢票台 · 二等座</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="page-glow glow-one"></div>
+  <div class="page-glow glow-two"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <rect x="9" y="6" width="30" height="30" rx="9" fill="white" fill-opacity=".16"/>
+            <path d="M15 15.5h18a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3v-10a3 3 0 0 1 3-3Z" stroke="white" stroke-width="2.4"/>
+            <path d="M16 19h16" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M18 32l-3 5M30 32l3 5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="17.5" cy="28.5" r="1.6" fill="white"/>
+            <circle cx="30.5" cy="28.5" r="1.6" fill="white"/>
+            <path d="M23 9.5h2" stroke="#ffb35c" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>12306 抢票台</h1>
+          <p>直达 · 09:00 后 · 只抢二等座</p>
+        </div>
+      </div>
+      <div id="statusPill" class="status-pill idle">
+        <span class="status-dot"></span>
+        <span id="statusText">待命</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <div class="hero-text">
+          <div class="route-pill">
+            <span>长春 / 长春西</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>白沟 / 雄安</span>
+          </div>
+          <h2>盯住二等座，开售即开预订页</h2>
+          <p id="heroMessage" class="hero-message">待命。先登录，再查询或开始抢票。</p>
+          <div class="meta-strip">
+            <div class="meta-item">
+              <span>乘车日期</span>
+              <strong id="metaDate">--</strong>
+            </div>
+            <div class="meta-item">
+              <span>起售时间</span>
+              <strong id="metaSale">--</strong>
+            </div>
+            <div class="meta-item">
+              <span>登录状态</span>
+              <strong id="metaLogin">未检查</strong>
+            </div>
+          </div>
+        </div>
+        <div class="countdown-card" id="countdownCard">
+          <span class="countdown-label">距开售</span>
+          <strong id="countdownValue">--:--:--</strong>
+          <span id="countdownSub" class="countdown-sub">等待计算</span>
+        </div>
+      </section>
+
+      <section class="panel action-panel" aria-labelledby="actionTitle">
+        <div class="section-head">
+          <div>
+            <h3 id="actionTitle">快捷操作</h3>
+            <p class="section-sub">每个按钮都会给出状态反馈</p>
+          </div>
+          <button id="btnStop" class="stop-button" type="button" hidden>
+            <span class="stop-square"></span> 停止当前任务
+          </button>
+        </div>
+
+        <div class="action-grid">
+          <button id="btnLogin" class="action-button login" type="button" data-action="login">
+            <span class="action-icon">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="5" y="6" width="22" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+                <path d="M16 12v8M12 16l4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="button-spinner"></span>
+            </span>
+            <span class="action-copy">
+              <strong>登录 12306</strong>
+              <small>在电脑 Edge 扫码或账密登录</small>
+            </span>
+            <span class="action-state" data-state-for="login">开始</span>
+          </button>
+
+          <button id="btnQuery" class="action-button query" type="button" data-action="query">
+            <span class="action-icon">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="14" cy="14" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="m19.5 19.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span class="button-spinner"></span>
+            </span>
+            <span class="action-copy">
+              <strong>查询余票</strong>
+              <small>立即查一次二等座余票</small>
+            </span>
+            <span class="action-state" data-state-for="query">开始</span>
+          </button>
+
+          <button id="btnRun" class="action-button run" type="button" data-action="run">
+            <span class="action-icon">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M17.5 4 8 17h7l-1 11 10-14h-7l.5-10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              </svg>
+              <span class="button-spinner"></span>
+            </span>
+            <span class="action-copy">
+              <strong>开始抢票</strong>
+              <small>等到开售，自动打开预订页</small>
+            </span>
+            <span class="action-state" data-state-for="run">开始</span>
+          </button>
+        </div>
+        <div class="action-foot">
+          <span id="taskMeta" class="task-meta">尚未开始任务</span>
+          <span class="live-hint"><i></i> 状态实时刷新</span>
+        </div>
+      </section>
+
+      <section class="panel results-panel" id="resultsPanel">
+        <div class="section-head">
+          <div>
+            <h3>余票结果</h3>
+            <p class="section-sub" id="resultSub">点击“查询余票”查看当前结果</p>
+          </div>
+          <span id="resultSummary" class="result-summary"></span>
+        </div>
+        <div id="resultList" class="train-list">
+          <div class="empty-state">
+            <span class="empty-icon">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 10h20v13H6zM9 23v3M23 23v3M10 14h12M10 18h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span>还没有查询结果</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel settings-panel">
+        <div class="section-head">
+          <div>
+            <h3>抢票设置</h3>
+            <p class="section-sub">保存后用于“查询余票”和“开始抢票”</p>
+          </div>
+          <span id="saveHint" class="save-hint">点保存，或查询/抢票时一并保存</span>
+        </div>
+        <div class="settings-grid">
+          <label class="field">
+            <span>乘车日期</span>
+            <input id="inputDate" type="date" autocomplete="off">
+          </label>
+          <label class="field field-wide">
+            <span>乘车人</span>
+            <input id="inputPassengers" type="text" autocomplete="off" placeholder="例如：张三, 李四（留空则到确认页手动选）">
+          </label>
+          <label class="switch-field">
+            <input id="inputAutoSubmit" type="checkbox">
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span class="switch-copy">
+              <strong>自动点“提交订单”</strong>
+              <small>仍需本人在官方页完成验证码和支付</small>
+            </span>
+          </label>
+        </div>
+        <div class="settings-foot">
+          <button id="btnSave" class="secondary-button" type="button">保存设置</button>
+          <span class="settings-note">只抢二等座，候补不计为余票。</span>
+        </div>
+      </section>
+
+      <section class="panel console-panel">
+        <div class="section-head">
+          <div>
+            <h3>实时日志</h3>
+            <p class="section-sub" id="lastUpdate">等待启动</p>
+          </div>
+          <button id="btnClearLog" class="ghost-button" type="button">清空界面日志</button>
+        </div>
+        <div id="logView" class="log-view" role="log" aria-live="polite" aria-label="实时日志">
+          <div class="log-placeholder">登录、查询和抢票的实时输出会显示在这里。</div>
+        </div>
+      </section>
+
+      <section class="panel phone-panel">
+        <div class="phone-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="9" y="4" width="14" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M14 24h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="phone-copy">
+          <h3>手机端使用</h3>
+          <p>手机和电脑连接同一个 Wi-Fi，用手机浏览器打开下面的地址。页面会自动适配手机，和电脑端显示同一份任务状态。</p>
+          <div class="url-row">
+            <code id="lanUrl">正在获取手机地址…</code>
+            <button id="btnCopyUrl" class="secondary-button small" type="button">复制地址</button>
+          </div>
+          <p class="phone-tip">登录、验证码和支付需要操作电脑上的 Edge 窗口，手机端负责启动任务、查询和查看进度。</p>
+          <p class="phone-tip">手机打不开时，双击桌面目录中的“允许手机访问.bat”并同意管理员提示，放行本地端口。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>12306 抢票台 · 本地服务</span>
+      <span id="footerTime"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
